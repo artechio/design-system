@@ -1,4 +1,4 @@
-/* Artech UI, the rest of the kit: controls shown in the lab (/lab/) that no page uses yet.
+/* Artech UI, the rest of the kit: controls shown on the design system page (/design-system/) that no page uses yet.
    Same rules as ui.css: dark surface, hairlines, one green, a square terminal cursor as the
    "on" signal, monospace for numbers and code. Move a control into ui.css when a page needs it. */
 .ui-k-mono,[class^="ui-"] output,[class*=" ui-"] output{font-family:var(--k-mono)}
@@ -252,7 +252,7 @@
 .ui-mute[aria-pressed="true"] .x{opacity:1}.ui-mute[aria-pressed="true"] .w1,.ui-mute[aria-pressed="true"] .w2{opacity:0}
 .ui-zoom{display:grid;justify-items:center;gap:12px}
 .ui-zoom-view{display:grid;place-items:center;width:150px;height:90px;border:1px solid var(--k-line);border-radius:12px;overflow:hidden;background:#0b0f0d}
-.ui-zoom-view span{font:500 40px ClashDisplay,sans-serif;color:var(--k-hi);scale:var(--z,1);transition:scale .25s var(--k-ease)}
+.ui-zoom-view span{font:500 40px ClashDisplay,Vazirmatn,sans-serif;color:var(--k-hi);scale:var(--z,1);transition:scale .25s var(--k-ease)}
 .ui-zoom output{width:64px}
 .ui-reactions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ui-reactions button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--k-line);border-radius:999px;background:none;color:var(--k-t);cursor:pointer;font-family:var(--k-mono)}
@@ -373,8 +373,8 @@
 .ui-modal{width:min(420px,calc(100vw - 32px));padding:24px;border-radius:18px}
 .ui-modal[open]{animation:k-pop .3s var(--ease-spring,ease)}
 .ui-modal::backdrop,.ui-sheet::backdrop{background:#000000b3;backdrop-filter:blur(3px)}
-.ui-modal h4,.ui-sheet h4{margin:0 0 8px;font:500 22px ClashDisplay,sans-serif}
-[lang="fa"] .ui-modal h4,[lang="fa"] .ui-sheet h4{font-family:PeydaFA,sans-serif}
+.ui-modal h4,.ui-sheet h4{margin:0 0 8px;font:500 22px ClashDisplay,Vazirmatn,sans-serif}
+[lang="fa"] .ui-modal h4,[lang="fa"] .ui-sheet h4{font-family:Vazirmatn,sans-serif}
 .ui-modal p{margin:0 0 20px;color:var(--k-t)}
 .ui-modal .demo-row,.ui-sheet .demo-row{justify-content:flex-start}
 @keyframes k-pop{from{opacity:0;scale:.94}}
@@ -427,7 +427,7 @@
 .ui-carousel{display:grid;gap:12px;justify-items:center;width:min(100%,340px)}
 .ui-carousel ul{display:flex;gap:10px;width:100%;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ui-carousel ul::-webkit-scrollbar{display:none}
-.ui-carousel li{flex:0 0 78%;display:grid;align-content:space-between;height:140px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:linear-gradient(135deg,#00c49a26,#0b0f0d 70%);color:#fff;font:500 22px ClashDisplay,sans-serif;scroll-snap-align:center}
+.ui-carousel li{flex:0 0 78%;display:grid;align-content:space-between;height:140px;padding:16px;border:1px solid var(--k-line);border-radius:14px;background:linear-gradient(135deg,#00c49a26,#0b0f0d 70%);color:#fff;font:500 22px ClashDisplay,Vazirmatn,sans-serif;scroll-snap-align:center}
 .ui-carousel li span{justify-self:start;color:var(--k-g);font:12px var(--k-mono)}
 .ui-carousel-dots{display:flex;gap:4px}
 .ui-carousel-dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -542,7 +542,7 @@
 .ui-card-cvc b{color:#fff;font-weight:500}
 .ui-card-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ui-card-form .ui-field{min-width:0;font-family:var(--k-mono)!important}
-html[lang="fa"] .ui-card-form .ui-field:placeholder-shown[data-card="exp"]{font-family:PeydaFA,sans-serif!important}
+html[lang="fa"] .ui-card-form .ui-field:placeholder-shown[data-card="exp"]{font-family:Vazirmatn,sans-serif!important}
 .ui-card-form [data-card="number"],.ui-card-note{grid-column:1/-1}
 .ui-card-form .ui-field[aria-invalid="true"]{border-color:#ff8a7a}
 .ui-card-note{min-height:3em;margin:4px 0 0;color:var(--k-dim);font-size:13px;line-height:1.5}
@@ -556,7 +556,7 @@ html[lang="fa"] .ui-card-form .ui-field:placeholder-shown[data-card="exp"]{font-
 .demo-seg:last-child{border-bottom:0}
 .demo-seg-n{color:#5d6a63;font:11px var(--k-mono)}
 .demo-seg-name{color:var(--k-t);font:12px var(--k-mono)}
-[lang="fa"] .demo-seg-name{font-family:VazirmatnFA,sans-serif;font-size:13px}
+[lang="fa"] :is(.demo-seg-name,.demo-cursor-name){font-family:Vazirmatn,sans-serif;font-size:13px}
 .ui-seg.is-slide{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
 .ui-seg.is-slide::before{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:calc((100% - 6px)/var(--n));box-sizing:border-box;border:1px solid #00c49a40;border-radius:999px;background:#00c49a1f;translate:calc(var(--i,0)*100%) 0;transition:translate .38s var(--ui-ease)}
 [dir="rtl"] .ui-seg.is-slide::before{translate:calc(var(--i,0)*-100%) 0}
@@ -570,7 +570,7 @@ html[lang="fa"] .ui-card-form .ui-field:placeholder-shown[data-card="exp"]{font-
 .ui-seg.is-open svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
 .ui-seg.is-open .ui-chip span{max-width:0;opacity:0;transition:max-width .38s var(--ui-ease),opacity .2s,margin .38s var(--ui-ease)}
 .ui-seg.is-open .ui-chip[aria-pressed="true"] span{max-width:90px;margin-inline-start:9px;opacity:1}
-.ui-seg.is-one{appearance:none;align-items:center;gap:14px;min-height:52px;padding:0 20px;color:var(--ui-hi);font:500 14px/1.4 Satoshi,PeydaFA,sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,scale .2s var(--ui-ease)}
+.ui-seg.is-one{appearance:none;align-items:center;gap:14px;min-height:52px;padding:0 20px;color:var(--ui-hi);font:500 14px/1.4 Satoshi,Vazirmatn,sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s,scale .2s var(--ui-ease)}
 .ui-seg.is-one:active{scale:.97}
 .ui-seg.is-one:focus-visible{outline:2px solid var(--ui-green);outline-offset:3px}
 @media(hover:hover){.ui-seg.is-one:hover{border-color:#ffffff66}}
@@ -587,7 +587,7 @@ html[lang="fa"] .ui-card-form .ui-field:placeholder-shown[data-card="exp"]{font-
 @media(prefers-reduced-motion:reduce){.ui-seg.is-slide::before,.ui-seg.is-open *,.ui-seg.is-open .ui-chip,.ui-seg-words>.is-on{transition:none!important;animation:none!important}}
 /* Small layout helpers used by the examples. */
 .demo-out{margin:0;color:var(--muted);font-size:13px;text-align:center}
-output.demo-out{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+output.demo-out{font-family:Vazirmatn,ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
 .demo-stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;padding:0;border:0}
 .demo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
 .demo-field{display:grid;gap:8px;width:min(100%,320px)}

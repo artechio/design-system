@@ -1,0 +1,169 @@
+# Artech I/O open source design system
+
+> 97 interface controls in plain CSS and JavaScript, with no dependencies and no build step. Dark, one green accent, left to right and right to left. MIT licence. Version 1.1.0.
+
+## How to use it
+
+Add these two tags to the page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/artechio/design-system@v1.1.0/dist/artech-ui.css">
+<script defer src="https://cdn.jsdelivr.net/gh/artechio/design-system@v1.1.0/dist/artech-ui.js"></script>
+```
+
+Then copy the HTML of a control. Keep these rules:
+
+1. Copy the whole element with `data-c`, and keep the parts inside it. The script looks for them by class and attribute.
+2. Change the words, names, ids and values to fit the page. Do not rename the `ui-` classes, and do not invent new ones.
+3. Ids, `for`, `aria-controls` and radio `name` values must be unique on the page. Change them when a control is used twice.
+4. The page must be dark. The controls are drawn for a black or nearly black background and have no light version.
+5. Set colours through the tokens on `:root`, such as `--green` and `--green-hi`. Some glows are still fixed greens.
+6. For right to left, set `dir="rtl"` on `<html>`. The few words that the script writes are in English, or in Persian when `lang="fa"`.
+7. Keep every `aria-` attribute, label and hidden text, and translate them with the rest.
+8. `demo-` classes only lay out the examples. You may replace them with your own layout.
+9. A control marked "Sample only" shows how something looks and does not do the real work. Read its note, and connect your own code or say clearly that it is a sample.
+10. Vazirmatn is included for Persian and Arabic text, and is fetched only when a page has such text. For Latin text load Satoshi and Clash Display yourself, with the family names `Satoshi` and `ClashDisplay`, or the system font is used.
+
+## Reading and changing state
+
+- State is in the HTML: `aria-checked`, `aria-pressed`, `aria-valuenow`, `open`, or an input's `value`. Each control says which.
+- Native inputs send their own `input` and `change` events.
+- Controls whose state is an attribute send `artech:change`. It bubbles, and `event.detail` has `control`, `target`, `attribute` and `value`.
+
+```js
+document.addEventListener('artech:change', event => {
+  const { control, value } = event.detail; // for example "toggle" and "true"
+});
+```
+
+- `ArtechUI.start(element)` starts the controls inside HTML that was added later. In React, Vue or Svelte, call it once after the element is on the page, and do not let the framework render the inside of that element again.
+- `ArtechUI.toast(text)` shows a short note. `ArtechUI.state(button, 'busy' | 'done' | null)` shows sending on a button. `ArtechUI.error(field, text)` shows an error on a field inside a label, and `null` clears it.
+
+## Files
+
+- [llms-full.txt](https://artechio.github.io/design-system/llms-full.txt): these rules, then the guide and the HTML of every control
+- [components.json](https://artechio.github.io/design-system/components.json): the same as data
+- [components.rtl.json](https://artechio.github.io/design-system/components.rtl.json): the HTML of the right-to-left examples, by control id
+- [Tokens](https://artechio.github.io/design-system/src/tokens.css): colours, corners and movement as CSS variables
+- [Playground](https://artechio.github.io/design-system/playground.html): try and edit a control. Add # and its id to open one
+
+## Switches
+
+- [toggle](https://artechio.github.io/design-system/components/switches/toggle.html): Turn one setting on or off at once.
+- [like](https://artechio.github.io/design-system/components/switches/like.html): A like button with a count.
+- [rating](https://artechio.github.io/design-system/components/switches/rating.html): A score from one to five stars.
+- [segmented](https://artechio.github.io/design-system/components/switches/segmented.html): Pick one view from a few. Add data-multi to the .ui-seg to allow several, or use .is-one for one button that steps through the words.
+- [cursors](https://artechio.github.io/design-system/components/switches/cursors.html): A study of seven ways a chip can turn on. For a normal set of chips use "chips".
+- [chips](https://artechio.github.io/design-system/components/switches/chips.html): Filters or topics, several at a time.
+- [checkbox](https://artechio.github.io/design-system/components/switches/checkbox.html): Choose any number of options in a form.
+- [radio](https://artechio.github.io/design-system/components/switches/radio.html): Choose one option in a form.
+- [pull](https://artechio.github.io/design-system/components/switches/pull.html): A playful light switch: pull the cord or press it.
+- [dimmer](https://artechio.github.io/design-system/components/switches/dimmer.html): Set brightness or volume on a tall slider.
+- [vote](https://artechio.github.io/design-system/components/switches/vote.html): Vote something up or down.
+- [checklist](https://artechio.github.io/design-system/components/switches/checklist.html): A list of tasks with its progress.
+- [days](https://artechio.github.io/design-system/components/switches/days.html): Pick days of the week.
+
+## Values
+
+- [slider](https://artechio.github.io/design-system/components/values/slider.html): Pick one number where the rough position matters more than the exact value.
+- [range](https://artechio.github.io/design-system/components/values/range.html): Pick a lower and an upper limit.
+- [stepper](https://artechio.github.io/design-system/components/values/stepper.html): Set a small whole number, such as guests.
+- [dial](https://artechio.github.io/design-system/components/values/dial.html): Set a temperature or a level on a round dial.
+- [wheel](https://artechio.github.io/design-system/components/values/wheel.html): Pick from a short list by rolling it.
+- [pad](https://artechio.github.io/design-system/components/values/pad.html): Set two values at once, such as a position.
+- [timer](https://artechio.github.io/design-system/components/values/timer.html): Count down with start and pause.
+- [balance](https://artechio.github.io/design-system/components/values/balance.html): Set a value on either side of a middle point.
+- [equalizer](https://artechio.github.io/design-system/components/values/equalizer.html): Several levels side by side.
+- [arc](https://artechio.github.io/design-system/components/values/arc.html): Set a level on a half circle.
+
+## Entry
+
+- [field](https://artechio.github.io/design-system/components/entry/field.html): A text input with its label and help text.
+- [dropdown](https://artechio.github.io/design-system/components/entry/dropdown.html): Pick one option from a longer list. It is a native select.
+- [tags](https://artechio.github.io/design-system/components/entry/tags.html): Add and remove short words. Enter or a comma adds one, Backspace removes the last.
+- [keypad](https://artechio.github.io/design-system/components/entry/keypad.html): Enter a four-digit code on large keys.
+- [code](https://artechio.github.io/design-system/components/entry/code.html): Enter a six-digit code from a message. Paste fills all the boxes.
+- [composer](https://artechio.github.io/design-system/components/entry/composer.html): Write a message that grows with its text. Enter sends, Shift and Enter starts a new line.
+- [command](https://artechio.github.io/design-system/components/entry/command.html): Search a list of commands by typing a few letters.
+- [shortcut](https://artechio.github.io/design-system/components/entry/shortcut.html): Record a keyboard shortcut.
+- [swatches](https://artechio.github.io/design-system/components/entry/swatches.html): Pick one colour from a set.
+- [scrub](https://artechio.github.io/design-system/components/entry/scrub.html): Change a number by dragging its label, as design tools do.
+- [password](https://artechio.github.io/design-system/components/entry/password.html): Enter a password, show it and see how strong it is.
+- [dates](https://artechio.github.io/design-system/components/entry/dates.html): Pick one of the next 21 days.
+- [phrase](https://artechio.github.io/design-system/components/entry/phrase.html): Make someone type a word before a serious action.
+- [affix](https://artechio.github.io/design-system/components/entry/affix.html): An input with fixed text before or after it.
+- [card](https://artechio.github.io/design-system/components/entry/card.html): A picture of a bank card that fills in as the fields are typed.
+- [signature](https://artechio.github.io/design-system/components/entry/signature.html): Draw a signature.
+- [colour](https://artechio.github.io/design-system/components/entry/colour.html): Mix a colour from its hue and lightness.
+- [gradient](https://artechio.github.io/design-system/components/entry/gradient.html): Make a gradient from two colours and an angle.
+- [limit](https://artechio.github.io/design-system/components/entry/limit.html): A text with a limit and a ring that fills.
+- [pattern](https://artechio.github.io/design-system/components/entry/pattern.html): Draw a line across nine dots.
+
+## Actions
+
+- [button](https://artechio.github.io/design-system/components/actions/button.html): Start an action. Use one filled button in a group, and .is-paper, .is-line or .is-small for the others.
+- [hold](https://artechio.github.io/design-system/components/actions/hold.html): Hold for a moment to confirm something serious.
+- [toolbar](https://artechio.github.io/design-system/components/actions/toolbar.html): A row of tools, such as text styles. The arrow keys move between them.
+- [copy](https://artechio.github.io/design-system/components/actions/copy.html): Copy a text and say that it was copied. It copies the .ui-snippet inside the same data-c element.
+- [player](https://artechio.github.io/design-system/components/actions/player.html): Play and pause with a time line.
+- [slide](https://artechio.github.io/design-system/components/actions/slide.html): Slide to confirm, such as publishing. A press or Enter does the same.
+- [drop](https://artechio.github.io/design-system/components/actions/drop.html): Choose files or drop them.
+- [submit](https://artechio.github.io/design-system/components/actions/submit.html): A send button that shows waiting and done.
+- [confirm](https://artechio.github.io/design-system/components/actions/confirm.html): Ask "Sure?" in place, without a dialog.
+- [swipe](https://artechio.github.io/design-system/components/actions/swipe.html): Swipe a row aside to archive it. Delete does the same from the keyboard.
+- [record](https://artechio.github.io/design-system/components/actions/record.html): Record a voice note, with a moving wave.
+- [split](https://artechio.github.io/design-system/components/actions/split.html): A main action with more choices beside it.
+- [mute](https://artechio.github.io/design-system/components/actions/mute.html): Mute and unmute.
+- [zoom](https://artechio.github.io/design-system/components/actions/zoom.html): Zoom in and out by steps, from 50% to 200%.
+- [reactions](https://artechio.github.io/design-system/components/actions/reactions.html): React to something with a count for each.
+- [compare](https://artechio.github.io/design-system/components/actions/compare.html): Compare two pictures by moving a line.
+
+## Data
+
+- [stat](https://artechio.github.io/design-system/components/data/stat.html): One important number with its change.
+- [meter](https://artechio.github.io/design-system/components/data/meter.html): How much of a limit is used.
+- [countdown](https://artechio.github.io/design-system/components/data/countdown.html): Time left until a date.
+- [versus](https://artechio.github.io/design-system/components/data/versus.html): Compare two shares on one bar.
+- [poll](https://artechio.github.io/design-system/components/data/poll.html): One question, one vote, then the results.
+- [avatars](https://artechio.github.io/design-system/components/data/avatars.html): A few people in little space.
+- [chart](https://artechio.github.io/design-system/components/data/chart.html): Compare a few amounts with bars made of characters, in five looks.
+- [table](https://artechio.github.io/design-system/components/data/table.html): Rows that can be sorted by a column.
+- [uploads](https://artechio.github.io/design-system/components/data/uploads.html): Progress of several files.
+- [index](https://artechio.github.io/design-system/components/data/index.html): Jump through a long list by letter.
+
+## Feedback
+
+- [status](https://artechio.github.io/design-system/components/feedback/status.html): Whether someone or something is available.
+- [spinner](https://artechio.github.io/design-system/components/feedback/spinner.html): A short wait of unknown length.
+- [banner](https://artechio.github.io/design-system/components/feedback/banner.html): A message on the page that can be closed.
+- [skeleton](https://artechio.github.io/design-system/components/feedback/skeleton.html): The shape of content that is still loading.
+- [bell](https://artechio.github.io/design-system/components/feedback/bell.html): Notifications with a count and a short list.
+- [refresh](https://artechio.github.io/design-system/components/feedback/refresh.html): Refresh, and when it was last done.
+
+## Overlays
+
+- [toast](https://artechio.github.io/design-system/components/overlays/toast.html): A short note that something happened. In your own code call ArtechUI.toast(text).
+- [toasts](https://artechio.github.io/design-system/components/overlays/toasts.html): Several notes one after another.
+- [hint](https://artechio.github.io/design-system/components/overlays/hint.html): Explain one word beside it.
+- [modal](https://artechio.github.io/design-system/components/overlays/modal.html): Ask for a decision before going on. It is a native dialog.
+- [menu](https://artechio.github.io/design-system/components/overlays/menu.html): A list of actions behind one button.
+- [sheet](https://artechio.github.io/design-system/components/overlays/sheet.html): More options from the edge of the screen. It is a native dialog.
+- [tour](https://artechio.github.io/design-system/components/overlays/tour.html): Show a new visitor around in a few steps.
+
+## Navigation
+
+- [steps](https://artechio.github.io/design-system/components/navigation/steps.html): Where someone is in a process.
+- [accordion](https://artechio.github.io/design-system/components/navigation/accordion.html): Questions and answers that open one at a time. It is native details.
+- [tabs](https://artechio.github.io/design-system/components/navigation/tabs.html): Switch between parts of the same page.
+- [reorder](https://artechio.github.io/design-system/components/navigation/reorder.html): Change the order of a list by dragging, or with Alt and the arrow keys.
+- [breadcrumbs](https://artechio.github.io/design-system/components/navigation/breadcrumbs.html): Where the page sits in the site.
+- [dock](https://artechio.github.io/design-system/components/navigation/dock.html): A small row of main links that grow under the mouse.
+- [pager](https://artechio.github.io/design-system/components/navigation/pager.html): Move through pages of results.
+- [tree](https://artechio.github.io/design-system/components/navigation/tree.html): Folders and files, with full keyboard use.
+- [carousel](https://artechio.github.io/design-system/components/navigation/carousel.html): A few cards to swipe through.
+- [resize](https://artechio.github.io/design-system/components/navigation/resize.html): Change the width of two parts.
+- [selection](https://artechio.github.io/design-system/components/navigation/selection.html): Actions for the text someone has selected.
+- [scrollbar](https://artechio.github.io/design-system/components/navigation/scrollbar.html): A thin scrollbar with a reading position.
+- [divider](https://artechio.github.io/design-system/components/navigation/divider.html): Separate two parts: a line, marks, dots, a word or a vertical line.
+- [lang](https://artechio.github.io/design-system/components/navigation/lang.html): Switch between English and Persian.
+- [radial](https://artechio.github.io/design-system/components/navigation/radial.html): Pick one of a few actions around a ring.

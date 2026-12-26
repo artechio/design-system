@@ -1,11 +1,11 @@
 // Artech UI, the rest of the kit: the behaviour of the controls in ui-lab.css, as the lab
-// (/lab/) shows them. Each specimen's .demo-box[data-c] is started when it nears the screen.
+// (/design-system/) shows them. Each specimen's .demo-box[data-c] is started when it nears the screen.
 // Everything stays in the page: no request is sent, no file leaves the device.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const page = $('.demo-page') || document.documentElement;
-  const fa = page.lang.startsWith('fa');
+  const fa = page.lang.startsWith('fa'), rtl = getComputedStyle(page).direction === 'rtl';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const wave = (el, x) => window.ArtechUI?.burst(el, x);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -146,7 +146,7 @@
     },
     stepper(d) {
       const i = $('input', d);
-      $$('[data-step]', d).forEach(b => b.addEventListener('click', () => { i.value = clamp(+i.value + +b.dataset.step, +i.min, +i.max); }));
+      $$('[data-step]', d).forEach(b => b.addEventListener('click', () => { i.value = clamp(+i.value + +b.dataset.step, +i.min, +i.max); i.dispatchEvent(new Event('change', { bubbles: true })); }));
       i.addEventListener('change', () => { i.value = clamp(Math.round(+i.value || 0), +i.min, +i.max); });
     },
     dial(d) {
@@ -280,7 +280,7 @@
     },
     command(d) {
       const i = $('input', d), ul = $('ul', d);
-      const all = [['open work', 'G W'], ['open pricing', 'G P'], ['new project', 'N'], ['copy page link', 'C'], ['switch language', 'L'], ['toggle motion', 'M'], ['book the first week', 'B'], ['search the blog', '/']];
+      const all = [['open settings', 'G S'], ['open inbox', 'G I'], ['new note', 'N'], ['copy page link', 'C'], ['switch theme', 'T'], ['toggle motion', 'M'], ['share this page', 'S'], ['search notes', '/']];
       let list = [], at = 0;
       const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
       const render = () => {
@@ -333,7 +333,7 @@
     },
     scrub(d) {
       const h = $('.ui-scrub-handle', d), i = $('input', d); let x0 = 0, v0 = 0;
-      const set = v => { i.value = clamp(Math.round(v), +i.min, +i.max); };
+      const set = v => { i.value = clamp(Math.round(v), +i.min, +i.max); i.dispatchEvent(new Event('input', { bubbles: true })); };
       drag(h, e => set(v0 + (e.clientX - x0) / 2), null, e => { x0 = e.clientX; v0 = +i.value || 0; });
       // Hold an arrow to keep stepping; Shift steps by ten.
       $$('[data-d]', d).forEach(b => {
@@ -363,7 +363,7 @@
       const os = $$('[role=option]', w); let at = 2;
       const pick = j => { at = clamp(j, 0, os.length - 1); os.forEach((o, k) => { o.setAttribute('aria-selected', String(k === at)); }); w.setAttribute('aria-activedescendant', os[at].id); os[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
       os.forEach((o, j) => o.addEventListener('click', () => pick(j)));
-      w.addEventListener('keydown', e => { const k = { ArrowRight: fa ? -1 : 1, ArrowLeft: fa ? 1 : -1, Home: -99, End: 99 }[e.key]; if (k) { e.preventDefault(); pick(at + k); } });
+      w.addEventListener('keydown', e => { const k = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: -99, End: 99 }[e.key]; if (k) { e.preventDefault(); pick(at + k); } });
       w.setAttribute('aria-activedescendant', 'day-2');
     },
     phrase(d) {
@@ -476,7 +476,7 @@
       $('[data-no]', d).addEventListener('click', () => back(''));
     },
     swipe(d) {
-      const sign = fa ? 1 : -1;
+      const sign = rtl ? 1 : -1;
       $$('li', d).forEach(li => {
         const row = $('.ui-swipe-row', li), act = $('.ui-swipe-act', li); let x0 = 0, x = 0;
         const set = v => { x = v; row.style.setProperty('--x', v + 'px'); };
@@ -590,7 +590,7 @@
       again.addEventListener('click', () => { bn.hidden = false; again.hidden = true; });
     },
     skeleton(d) {
-      const s = $('.ui-skeleton', d), sp = $$('span', s), b = $('button', d), text = ['ST', T('Saiko, a coffee brand', 'سایکو، برند قهوه'), T('Brand and storefront', 'برند و ویترین')];
+      const s = $('.ui-skeleton', d), sp = $$('span', s), b = $('button', d), text = ['AB', T('A title goes here', 'اینجا عنوان می‌آید'), T('A short line below it', 'و یک خط کوتاه زیرش')];
       const load = () => { s.classList.remove('is-loaded'); s.setAttribute('aria-busy', 'true'); sp.forEach(x => x.textContent = ''); setTimeout(() => { s.classList.add('is-loaded'); s.setAttribute('aria-busy', 'false'); sp.forEach((x, i) => x.textContent = text[i]); }, 1600); };
       b.addEventListener('click', load); load();
     },
@@ -618,7 +618,7 @@
     sheet(d) { dialog($('dialog', d), $(':scope > button', d)); },
     tour(d) {
       const ss = $$('[data-step]', d), p = $('.ui-tour-tip p', d), prev = $('[data-prev]', d), next = $('[data-next]', d); let at = 0;
-      const tips = [T('Narrow the list down here.', 'فهرست را از اینجا کوتاه کنید.'), T('Or find a project by name.', 'یا پروژه را با نامش پیدا کنید.'), T('Keep what you found for later.', 'چیزی را که یافتید نگه دارید.')];
+      const tips = [T('Narrow the list down here.', 'فهرست را از اینجا کوتاه کنید.'), T('Or find something by name.', 'یا چیزی را با نامش پیدا کنید.'), T('Keep what you found for later.', 'چیزی را که یافتید نگه دارید.')];
       const show = () => { ss.forEach((s, i) => s.classList.toggle('is-on', i === at)); p.textContent = `${at + 1}/3 · ${tips[at]}`; prev.disabled = !at; next.textContent = at === 2 ? T('Done', 'تمام') : T('Next', 'بعدی'); };
       prev.addEventListener('click', () => { at = Math.max(0, at - 1); show(); });
       next.addEventListener('click', () => { if (at === 2) { toast(T('Tour finished', 'راهنما تمام شد')); at = 0; } else at++; show(); });
@@ -634,7 +634,7 @@
       const sel = t => { ts.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; }); t.focus(); };
       ts.forEach((t, i) => {
         t.addEventListener('click', () => sel(t));
-        t.addEventListener('keydown', e => { const k = { ArrowRight: fa ? -1 : 1, ArrowLeft: fa ? 1 : -1 }[e.key]; if (k) sel(ts[(i + k + ts.length) % ts.length]); else if (e.key === 'Home') sel(ts[0]); else if (e.key === 'End') sel(ts.at(-1)); });
+        t.addEventListener('keydown', e => { const k = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key]; if (k) sel(ts[(i + k + ts.length) % ts.length]); else if (e.key === 'Home') sel(ts[0]); else if (e.key === 'End') sel(ts.at(-1)); });
       });
     },
     reorder(d) {
@@ -763,8 +763,17 @@
   };
 
 
+  // One event for every control whose state is an attribute: artech:change, with the control's name
+  // and the element that changed. Native inputs keep their own input and change events.
+  const report = el => new MutationObserver(rs => {
+    // When one part turns off and another on, the event is about the one that turned on.
+    const real = rs.filter(r => r.target.getAttribute(r.attributeName) !== r.oldValue);
+    const last = real.findLast(r => !['false', 'none', null].includes(r.target.getAttribute(r.attributeName))) || real.pop();
+    if (last) el.dispatchEvent(new CustomEvent('artech:change', { bubbles: true, detail: { control: el.dataset.c, target: last.target, attribute: last.attributeName, value: last.target.getAttribute(last.attributeName) } }));
+  }).observe(el, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-checked', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-valuenow', 'aria-expanded', 'aria-sort', 'open'] });
+
   // Start each specimen once, when it comes near the screen.
-  const start = el => { const f = C[el.dataset.c]; if (f && !el.dataset.ready) { el.dataset.ready = '1'; try { f(el); } catch (err) { console.error('lab:', el.dataset.c, err); } } };
+  const start = el => { const f = C[el.dataset.c]; if (f && !el.dataset.ready) { el.dataset.ready = '1'; try { f(el); report(el); } catch (err) { console.error('lab:', el.dataset.c, err); } } };
   const demos = $$('[data-c]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '300px 0px' });

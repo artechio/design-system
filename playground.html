@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground | Artech I/O open source design system</title>
+<meta name="description" content="Try and edit every control of the Artech I/O open source design system, then copy its HTML or a prompt for your AI tool.">
+<link rel="stylesheet" href="dist/artech-ui.css">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header class="play-top">
+  <h1>Playground</h1>
+  <nav aria-label="Design system"><a href="index.html">All controls</a><a href="llms.txt">For AI tools</a><a href="https://github.com/artechio/design-system">GitHub</a></nav>
+</header>
+<div class="play">
+  <aside class="play-side">
+    <label class="play-search"><span class="visually-hidden">Find a control</span><input class="ui-field" id="find" type="search" placeholder="Find a control" autocomplete="off"></label>
+    <label class="play-pick"><span class="visually-hidden">Control</span><select class="ui-field" id="pick"></select></label>
+    <nav id="list" aria-label="Controls"></nav>
+  </aside>
+  <main class="play-main">
+    <div class="play-about">
+      <h2 id="name" aria-live="polite">Loading</h2>
+      <p id="use"></p>
+      <p class="play-note"><b>State</b> <span id="state"></span></p>
+      <p class="play-note" id="sample-row" hidden><b>Sample only</b> <span id="sample"></span></p>
+    </div>
+    <div class="play-tools">
+      <div class="ui-seg" role="group" aria-label="Direction" id="dir"><button type="button" class="ui-chip" data-v="ltr" aria-pressed="true">LTR</button><button type="button" class="ui-chip" data-v="rtl" aria-pressed="false">RTL</button></div>
+      <div class="ui-seg" role="group" aria-label="Preview width" id="width"><button type="button" class="ui-chip" data-v="full" aria-pressed="true">Full</button><button type="button" class="ui-chip" data-v="phone" aria-pressed="false">Phone</button></div>
+      <label class="play-colour"><input type="color" id="green" value="#00c49a"> Accent</label>
+    </div>
+    <div class="play-view" id="view"><iframe id="frame" title="Preview of the control" sandbox="allow-scripts"></iframe></div>
+    <label class="play-code"><span class="ui-label">HTML</span><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" dir="ltr"></textarea></label>
+    <div class="play-actions">
+      <button type="button" class="ui-copy" data-copy="html">Copy HTML</button>
+      <button type="button" class="ui-copy" data-copy="prompt">Copy AI prompt</button>
+      <button type="button" class="ui-copy" data-copy="page">Copy full page</button>
+      <button type="button" class="ui-copy" data-copy="link">Copy link</button>
+      <button type="button" class="ui-chip" id="reset">Reset</button>
+    </div>
+  </main>
+</div>
+<script src="dist/artech-ui.js"></script>
+<script src="playground.js"></script>
+</body>
+</html>
