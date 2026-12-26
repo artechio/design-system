@@ -1,0 +1,30 @@
+/* Artech I/O design system: tokens. Set any of them again on :root, or on one element, to retheme. */
+:root{
+  color-scheme:dark;
+  --ink:#f2f2f2;
+  --muted:#a3aaa7;
+  --dim:#929b96;
+  --line:#ffffff24;
+  --green:#00c49a;
+  --select:#61ce70;
+  --green-hi:#2bdcb2;
+  --on-green:#04110c;
+  --paper:#e9eeeb;
+  --on-paper:#111714;
+  --surface:#141715;
+  --text-2:#b6bab8;
+  --r-sm:4px;
+  --r-md:12px;
+  --r-lg:24px;
+  --r-pill:999px;
+  --h1:clamp(64px,9vw,128px);
+  --h2:clamp(40px,5vw,72px);
+  --t-press:.1s;
+  --t-fast:.2s;
+  --t-move:.25s;
+  --t-layout:.48s;
+  --t-release:.55s;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-press:linear(0, 0.106 5%, 0.369 9%, 0.697 14%, 1.008 18%, 1.242 23%, 1.371 27%, 1.393 32%, 1.330 36%, 1.215 41%, 1.084 45%, 0.967 50%, 0.885 55%, 0.846 59%, 0.848 64%, 0.880 68%, 0.929 73%, 0.981 77%, 1.024 82%, 1.052 86%, 1.062 91%, 1.058 95%, 1)
+}
